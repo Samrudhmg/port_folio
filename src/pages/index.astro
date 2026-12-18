@@ -1,0 +1,25 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Nav from "../components/Nav.astro";
+import Hero from "../components/Hero.astro";
+import Marquee from "../components/Marquee.astro";
+import About from "../components/About.astro";
+import Projects from "../components/Projects.astro";
+import Skills from "../components/Skills.astro";
+import Education from "../components/Education.astro";
+import Contact from "../components/Contact.astro";
+import { PROFILE } from "../data/site";
+---
+
+<Layout title={`${PROFILE.name} — ${PROFILE.role}`} description={PROFILE.tagline}>
+  <Nav />
+  <main>
+    <Hero />
+    <Marquee />
+    <About />
+    <Projects />
+    <Skills />
+    <Education />
+    <Contact />
+  </main>
+</Layout>

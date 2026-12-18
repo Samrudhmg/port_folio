@@ -1,0 +1,134 @@
+---
+import { SKILL_GROUPS } from "../data/skills";
+---
+
+<section class="section skills" id="skills">
+  <div class="container">
+    <span class="eyebrow" data-reveal>Skills</span>
+    <h2 class="section-title" data-reveal style="--d:100ms">
+      My <em>toolkit.</em>
+    </h2>
+
+    <div class="bento">
+      {
+        SKILL_GROUPS.map((g, gi) => (
+          <div class={`group group--${gi}`} data-reveal style={`--d:${gi * 120}ms`}>
+            <h3>{g.title}</h3>
+            <p>{g.blurb}</p>
+            <ul class="tiles">
+              {g.items.map((s) => (
+                <li class="tile" style={`--c:${s.color}`}>
+                  <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true">
+                    <path d={s.path} />
+                  </svg>
+                  <span>{s.name}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .bento {
+    margin-top: clamp(40px, 6vw, 64px);
+    display: grid;
+    gap: 16px;
+  }
+  .group {
+    padding: clamp(20px, 3vw, 30px);
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: var(--bg-2);
+  }
+  .group h3 {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+  }
+  .group p {
+    margin-top: 6px;
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+  .tiles {
+    list-style: none;
+    padding: 0;
+    margin: 24px 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+    gap: 10px;
+  }
+  .tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 16px;
+    border-radius: 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    font-size: 0.9rem;
+    font-weight: 600;
+    overflow: hidden;
+    isolation: isolate;
+    transition: transform 0.5s var(--ease-out), border-color 0.4s, box-shadow 0.5s var(--ease-out), color 0.35s;
+  }
+  .tile::before {
+    /* red fill that wipes up on hover */
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--red);
+    transform: translateY(101%);
+    transition: transform 0.5s var(--ease-out);
+    z-index: -1;
+  }
+  .tile svg {
+    color: var(--red);
+    transition: transform 0.6s var(--ease-out), color 0.35s;
+  }
+  .tile:hover {
+    color: #fff;
+    transform: translateY(-6px);
+    border-color: var(--red);
+    box-shadow: 0 20px 40px -22px rgba(225, 6, 0, 0.6);
+  }
+  .tile:hover::before {
+    transform: none;
+  }
+  .tile:hover svg {
+    color: #fff;
+    transform: scale(1.15) rotate(-8deg);
+  }
+
+  @media (min-width: 760px) {
+    .bento {
+      grid-template-columns: 1fr 1fr;
+    }
+    .group--0 {
+      grid-column: 1 / -1;
+    }
+    .group--0 .tiles {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .group--0 .tile {
+      padding: 22px;
+      min-height: 140px;
+      justify-content: space-between;
+    }
+    .group--0 .tile svg {
+      width: 40px;
+      height: 40px;
+    }
+  }
+  @media (min-width: 1100px) {
+    .group--0 .tiles {
+      grid-template-columns: repeat(6, 1fr);
+    }
+  }
+</style>
