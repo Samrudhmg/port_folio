@@ -1,0 +1,393 @@
+---
+import { Image } from "astro:assets";
+import Icon from "./Icon.astro";
+import { PROJECTS } from "../data/site";
+
+const pad = (n: number) => String(n).padStart(2, "0");
+---
+
+<section class="section work" id="work">
+  <div class="container">
+    <header class="work__head">
+      <div>
+        <span class="eyebrow" data-reveal>Selected work</span>
+        <h2 class="section-title" data-reveal style="--d:100ms">
+          Projects that <em>move.</em>
+        </h2>
+      </div>
+      <p class="work__intro" data-reveal style="--d:200ms">
+        A full-stack store and three motion-heavy sites, each built to match its design closely.
+        <span class="count">({pad(PROJECTS.length)})</span>
+      </p>
+    </header>
+
+    <div class="stack">
+      {
+        PROJECTS.map((p, i) => (
+          <article class="card" style={`--accent:${p.accent}; --i:${i}`} data-card>
+            <div class="card__inner" data-spot>
+              <div class="card__info">
+                <div class="card__top">
+                  <span class="num">{pad(i + 1)}</span>
+                  <span class="kind">{p.kind}</span>
+                </div>
+
+                <h3 class="card__title">{p.title}</h3>
+                <p class="card__desc">{p.description}</p>
+
+                <ul class="tags">
+                  {p.technologies.map((t) => (
+                    <li>{t}</li>
+                  ))}
+                </ul>
+
+                <a class="card__link" href={p.link} target="_blank" rel="noopener noreferrer">
+                  <Icon name="github" size={18} />
+                  View source
+                  <span class="card__link-arrow">
+                    <Icon name="arrow" size={16} />
+                  </span>
+                </a>
+              </div>
+
+              <a
+                class="card__media"
+                href={p.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${p.title} — view source on GitHub`}
+              >
+                <div class="browser">
+                  <div class="browser__bar">
+                    <span class="dots">
+                      <i />
+                      <i />
+                      <i />
+                    </span>
+                    <span class="url">{p.link.replace("https://", "")}</span>
+                  </div>
+                  <div class="browser__view">
+                    <Image
+                      src={p.image}
+                      width={1200}
+                      alt={`Screenshot of ${p.title}`}
+                      widths={[480, 800, 1200]}
+                      sizes="(min-width: 960px) 640px, 92vw"
+                      class="shot"
+                    />
+                    <span class="view-pill">
+                      View project <Icon name="arrow" size={16} />
+                    </span>
+                  </div>
+                </div>
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .work__head {
+    display: grid;
+    gap: 24px;
+    align-items: end;
+    margin-bottom: clamp(48px, 7vw, 80px);
+  }
+  .work__intro {
+    color: var(--muted);
+    max-width: 26rem;
+  }
+  .count {
+    display: block;
+    margin-top: 10px;
+    font-family: var(--font-mono);
+    color: var(--red);
+  }
+
+  .stack {
+    display: grid;
+    gap: 28px;
+  }
+
+  .card {
+    --p: 0;
+    transform-origin: 50% 0%;
+  }
+  .card__inner {
+    position: relative;
+    display: grid;
+    gap: 28px;
+    padding: clamp(18px, 3vw, 36px);
+    border-radius: 28px;
+    background:
+      radial-gradient(520px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--accent) 14%, transparent), transparent 60%),
+      radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 55%),
+      var(--surface);
+    border: 1px solid var(--line);
+    overflow: hidden;
+    filter: brightness(calc(1 - var(--p) * 0.1));
+    box-shadow: var(--shadow);
+    transition: border-color 0.4s;
+  }
+  .card__inner::before {
+    /* accent border glow */
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 0%), var(--accent), transparent 55%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.4s;
+    pointer-events: none;
+  }
+  .card__inner:hover::before {
+    opacity: 1;
+  }
+
+  .card__info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .num {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.6rem, 5vw, 4rem);
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--accent);
+  }
+  .kind {
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+  .card__title {
+    margin-top: 22px;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.8rem, 3.6vw, 2.8rem);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+  }
+  .card__desc {
+    margin-top: 14px;
+    color: var(--muted);
+  }
+  .tags {
+    list-style: none;
+    padding: 0;
+    margin: 22px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tags li {
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    background: rgba(17, 17, 17, 0.045);
+    border: 1px solid var(--line);
+    transition: border-color 0.3s, color 0.3s;
+  }
+  .card__inner:hover .tags li {
+    border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+
+  .card__link {
+    margin-top: 28px;
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 8px 8px 18px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    border: 1px solid var(--line-strong);
+    transition: background 0.3s, color 0.3s, border-color 0.3s;
+  }
+  .card__link-arrow {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--on-accent);
+    transition: transform 0.4s var(--ease-out);
+  }
+  .card__link:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+  }
+  .card__link:hover .card__link-arrow {
+    background: var(--on-accent);
+    color: var(--accent);
+    transform: rotate(-45deg);
+  }
+
+  /* Browser mock */
+  .card__media {
+    display: block;
+    min-width: 0;
+  }
+  .browser {
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    box-shadow: 0 30px 60px -30px color-mix(in srgb, var(--accent) 45%, transparent);
+    transition: transform 0.7s var(--ease-out), box-shadow 0.7s var(--ease-out);
+  }
+  .card__media:hover .browser {
+    transform: translateY(-6px) rotate(-0.6deg);
+    box-shadow: 0 40px 80px -30px color-mix(in srgb, var(--accent) 70%, transparent);
+  }
+  .browser__bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface-2);
+  }
+  .dots {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .dots i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ff5f57;
+  }
+  .dots i:nth-child(2) { background: #febc2e; }
+  .dots i:nth-child(3) { background: #28c840; }
+  .url {
+    flex: 1;
+    min-width: 0;
+    padding: 4px 12px;
+    border-radius: 8px;
+    background: rgba(17, 17, 17, 0.045);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .browser__view {
+    position: relative;
+    aspect-ratio: 2 / 1;
+    overflow: hidden;
+  }
+  .browser__view :global(.shot) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transition: transform 1.2s var(--ease-out);
+  }
+  .card__media:hover :global(.shot) {
+    transform: scale(1.06);
+  }
+  .view-pill {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 700;
+    font-size: 0.9rem;
+    transform: translate(-50%, -50%) scale(0.6);
+    opacity: 0;
+    transition: transform 0.5s var(--ease-out), opacity 0.3s;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  }
+  .card__media:hover .view-pill {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  /* Reveal for non-stacking layout */
+  :global(.js) .card {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 1s var(--ease-out), transform 1s var(--ease-out);
+  }
+  :global(.js) .card.is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (min-width: 760px) {
+    .work__head {
+      grid-template-columns: 1fr auto;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .card__inner {
+      grid-template-columns: 1fr 1.3fr;
+      gap: 48px;
+      align-items: center;
+    }
+  }
+
+  /* Sticky stacking cards on large screens */
+  @media (min-width: 960px) and (min-height: 720px) {
+    .stack {
+      gap: 0;
+      padding-bottom: 4vh;
+    }
+    .card {
+      position: sticky;
+      top: calc(var(--nav-h) + 36px + var(--i) * 22px);
+      margin-bottom: 18vh;
+    }
+    .card:last-child {
+      margin-bottom: 0;
+    }
+    :global(.js) .card.is-in {
+      transform: scale(calc(1 - var(--p) * 0.07));
+    }
+    :global(.js) .card.is-settled {
+      transition: opacity 1s var(--ease-out), transform 0.12s linear;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .card {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>

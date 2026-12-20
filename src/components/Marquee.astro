@@ -1,0 +1,82 @@
+---
+import { ALL_SKILLS } from "../data/skills";
+const items = [...ALL_SKILLS, ...ALL_SKILLS];
+---
+
+<div class="marquee" aria-label="Technologies I work with">
+  <div class="marquee__band">
+    <div class="marquee__track">
+      {
+        [0, 1].map((copy) => (
+          <ul class="marquee__list" aria-hidden={copy === 1 ? "true" : undefined}>
+            {items.map((s) => (
+              <li style={`--c:${s.color}`}>
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                  <path d={s.path} />
+                </svg>
+                {s.name}
+                <span class="star" aria-hidden="true">✦</span>
+              </li>
+            ))}
+          </ul>
+        ))
+      }
+    </div>
+  </div>
+</div>
+
+<style>
+  .marquee {
+    position: relative;
+    padding-block: 28px;
+    overflow: hidden;
+  }
+  .marquee__band {
+    transform: rotate(-2deg);
+    margin-inline: -4vw;
+    padding-block: 20px;
+    background: var(--red);
+    box-shadow: 0 20px 50px -25px rgba(225, 6, 0, 0.6);
+    color: var(--on-accent);
+  }
+  .marquee__track {
+    display: flex;
+    width: max-content;
+    animation: scroll 50s linear infinite;
+  }
+  .marquee:hover .marquee__track {
+    animation-play-state: paused;
+  }
+  .marquee__list {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .marquee__list li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-right: 28px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.2rem, 2.4vw, 1.8rem);
+    color: rgba(255, 255, 255, 0.82);
+    white-space: nowrap;
+    transition: color 0.3s;
+  }
+  .marquee__list li svg {
+    color: #fff;
+  }
+  .marquee__list li:hover {
+    color: #fff;
+  }
+  .star {
+    margin-left: 14px;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 0.8em;
+  }
+  @keyframes scroll {
+    to { transform: translateX(-50%); }
+  }
+</style>

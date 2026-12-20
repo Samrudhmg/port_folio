@@ -1,0 +1,182 @@
+---
+import { Image } from "astro:assets";
+import photo from "../assets/personal-Image.jpg";
+import { ABOUT, PROJECTS } from "../data/site";
+import { ALL_SKILLS } from "../data/skills";
+
+const words = ABOUT.statement.split(" ");
+const facts = [
+  { value: PROJECTS.length, suffix: "", label: "Featured projects" },
+  { value: ALL_SKILLS.length, suffix: "+", label: "Tools & technologies" },
+  { value: 1, suffix: " yr+", label: "Full-stack training" },
+];
+---
+
+<section class="section about" id="about">
+  <div class="container">
+    <span class="eyebrow" data-reveal>About me</span>
+
+    <p class="statement" data-words>
+      {words.map((w) => <span class="w">{w} </span>)}
+    </p>
+
+    <div class="about__grid">
+      <figure class="photo" data-reveal="scale">
+        <Image src={photo} alt="Samrudh M" width={800} widths={[360, 560, 800]} sizes="(min-width: 960px) 420px, 90vw" class="photo__img" />
+        <figcaption>
+          <span>Based in</span>
+          <strong>Bengaluru, India</strong>
+        </figcaption>
+      </figure>
+
+      <div class="about__body">
+        {ABOUT.paragraphs.map((p, i) => <p data-reveal style={`--d:${i * 120}ms`}>{p}</p>)}
+
+        <dl class="facts">
+          {
+            facts.map((f, i) => (
+              <div class="fact" data-reveal style={`--d:${i * 120}ms`}>
+                <dt>
+                  <span data-count={f.value}>{f.value}</span>
+                  {f.suffix}
+                </dt>
+                <dd>{f.label}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .statement {
+    margin-top: 28px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.7rem, 4.2vw, 3.4rem);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    max-width: 19em;
+  }
+  .statement .w {
+    color: var(--text);
+  }
+  :global(.js) .statement .w {
+    color: #e2ddd9;
+    transition: color 0.35s ease;
+  }
+  :global(.js) .statement .w.on {
+    color: var(--text);
+  }
+
+  .about__grid {
+    margin-top: clamp(56px, 8vw, 96px);
+    display: grid;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .photo {
+    position: relative;
+    margin: 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    max-width: 480px;
+  }
+  .photo :global(.photo__img) {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    filter: grayscale(0.35) contrast(1.05);
+    transition: filter 0.8s var(--ease-out), transform 1.2s var(--ease-out);
+  }
+  .photo:hover :global(.photo__img) {
+    filter: none;
+    transform: scale(1.05);
+  }
+  .photo figcaption {
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    display: grid;
+    padding: 12px 18px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--line-strong);
+  }
+  .photo figcaption span {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+  }
+
+  .about__body p {
+    color: var(--muted);
+    font-size: 1.06rem;
+    max-width: 38rem;
+  }
+  .about__body p + p {
+    margin-top: 18px;
+  }
+
+  .facts {
+    margin: 40px 0 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .fact {
+    padding: 20px 16px;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(17, 17, 17, 0.04), transparent);
+  }
+  .fact dt {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    line-height: 1;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .fact dd {
+    margin: 10px 0 0;
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+
+  .about__grid > * {
+    min-width: 0;
+  }
+  @media (max-width: 400px) {
+    .facts {
+      gap: 8px;
+    }
+    .fact {
+      padding: 16px 10px;
+    }
+    .fact dt {
+      font-size: 1.6rem;
+    }
+    .fact dd {
+      font-size: 0.74rem;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .about__grid {
+      grid-template-columns: 0.85fr 1fr;
+      gap: 72px;
+    }
+  }
+</style>

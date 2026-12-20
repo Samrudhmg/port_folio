@@ -1,0 +1,238 @@
+---
+import Icon from "./Icon.astro";
+import { CONTACT, PROFILE, SOCIALS } from "../data/site";
+const year = new Date().getFullYear();
+---
+
+<section class="section contact" id="contact">
+  <div class="container">
+    <div class="panel" data-reveal="scale">
+      <div class="panel__glow" aria-hidden="true"></div>
+
+      <span class="eyebrow">Get in touch</span>
+      <h2 class="big">
+        Let's build<br />something <span class="hl">great.</span>
+      </h2>
+      <p class="lead">
+        I'm looking for front-end roles where I can learn from a strong team and ship work that feels great to use. My inbox is always open.
+      </p>
+
+      <div class="email-row">
+        <a class="email" href={`mailto:${CONTACT.email}`} data-magnetic>
+          <Icon name="mail" size={22} />
+          <span>{CONTACT.email}</span>
+        </a>
+        <button class="copy" type="button" data-copy={CONTACT.email} aria-label="Copy email address">
+          <span class="copy__icon copy__icon--copy"><Icon name="copy" size={18} /></span>
+          <span class="copy__icon copy__icon--check"><Icon name="check" size={18} /></span>
+          <span class="copy__label" data-copy-label>Copy</span>
+        </button>
+      </div>
+
+      <ul class="details">
+        <li>
+          <Icon name="phone" size={18} />
+          <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>
+        </li>
+        <li>
+          <Icon name="pin" size={18} />
+          <span>{CONTACT.address}</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <footer class="container footer">
+    <p>© {year} {PROFILE.name} · Built with Astro</p>
+    <ul class="footer__links">
+      {
+        SOCIALS.filter((s) => s.href.startsWith("http")).map((s) => (
+          <li>
+            <a href={s.href} target="_blank" rel="noopener noreferrer">
+              {s.label}
+            </a>
+          </li>
+        ))
+      }
+      <li>
+        <a href="#top" class="top">Back to top <Icon name="up" size={14} /></a>
+      </li>
+    </ul>
+  </footer>
+</section>
+
+<style>
+  .contact {
+    padding-bottom: 32px;
+  }
+  .panel {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(28px, 6vw, 80px);
+    border-radius: 36px;
+    background: linear-gradient(150deg, var(--red-soft) -10%, var(--red) 40%, var(--red-deep) 120%);
+    color: #fff;
+    box-shadow: 0 40px 90px -40px rgba(225, 6, 0, 0.7);
+  }
+  .panel__glow {
+    position: absolute;
+    width: 70%;
+    aspect-ratio: 1;
+    right: -20%;
+    top: -40%;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, #fff, transparent 30%, #ffb3a8, transparent 70%, #fff);
+    filter: blur(90px);
+    opacity: 0.35;
+    animation: rotate 16s linear infinite;
+    pointer-events: none;
+  }
+  @keyframes rotate {
+    to { transform: rotate(360deg); }
+  }
+  .panel > *:not(.panel__glow) {
+    position: relative;
+  }
+  .panel .eyebrow {
+    color: rgba(255, 255, 255, 0.8);
+  }
+  .panel .eyebrow::before {
+    background: #fff;
+  }
+
+  .big {
+    margin-top: 20px;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.6rem, 8.5vw, 7rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+  }
+  .hl {
+    display: inline-block;
+    padding: 0 0.18em 0.06em;
+    border-radius: 0.18em;
+    background: #fff;
+    color: var(--red);
+    transform: rotate(-2deg);
+  }
+  .lead {
+    margin-top: 24px;
+    max-width: 34rem;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 1.06rem;
+  }
+
+  .email-row {
+    margin-top: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  .email {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    max-width: 100%;
+    padding: clamp(14px, 2.5vw, 18px) clamp(18px, 3vw, 26px);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--red);
+    font-weight: 700;
+    font-size: clamp(0.82rem, 3.6vw, 1.25rem);
+    transition: box-shadow 0.4s var(--ease-out), background 0.3s, color 0.3s;
+    will-change: transform;
+  }
+  .email span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .email:hover {
+    background: var(--text);
+    color: #fff;
+    box-shadow: 0 20px 50px -18px rgba(0, 0, 0, 0.5);
+  }
+  .copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 20px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    background: transparent;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s, border-color 0.3s;
+  }
+  .copy:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+  .copy__icon {
+    display: grid;
+  }
+  .copy__icon--check,
+  .copy.is-copied .copy__icon--copy {
+    display: none;
+  }
+  .copy.is-copied .copy__icon--check {
+    display: grid;
+  }
+  .copy.is-copied {
+    border-color: #fff;
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  .details {
+    list-style: none;
+    padding: 0;
+    margin: 32px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 32px;
+    color: rgba(255, 255, 255, 0.88);
+  }
+  .details li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .details li :global(svg) {
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .details a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .footer {
+    margin-top: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 0.86rem;
+    color: var(--faint);
+  }
+  .footer__links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+  }
+  .footer__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    transition: color 0.3s;
+  }
+  .footer__links a:hover {
+    color: var(--red);
+  }
+</style>

@@ -1,0 +1,107 @@
+---
+import { EDUCATION } from "../data/site";
+---
+
+<section class="section edu" id="education">
+  <div class="container edu__grid">
+    <div class="edu__head">
+      <span class="eyebrow" data-reveal>Education</span>
+      <h2 class="section-title" data-reveal style="--d:100ms">
+        The <em>journey</em> so far.
+      </h2>
+    </div>
+
+    <ol class="timeline" data-timeline>
+      {
+        EDUCATION.map((e, i) => (
+          <li class="step" data-reveal="left" style={`--d:${i * 120}ms`}>
+            <span class="step__dot" aria-hidden="true" />
+            <span class="step__year">{e.year}</span>
+            <h3>{e.role}</h3>
+            <p class="step__place">{e.place}</p>
+            {e.note && <p class="step__note">{e.note}</p>}
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .edu__grid {
+    display: grid;
+    gap: 48px;
+  }
+
+  .timeline {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 36px;
+    border-left: 1px solid var(--line-strong);
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: -1px;
+    top: 0;
+    width: 2px;
+    height: 100%;
+    background: linear-gradient(var(--red), var(--red-deep), var(--red-soft));
+    transform-origin: top;
+    transform: scaleY(var(--fill, 0));
+  }
+  .step {
+    position: relative;
+    padding: 4px 0 44px;
+  }
+  .step:last-of-type {
+    padding-bottom: 4px;
+  }
+  .step__dot {
+    position: absolute;
+    left: -44px;
+    top: 8px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--red);
+    box-shadow: 0 0 0 5px rgba(225, 6, 0, 0.12);
+  }
+  .step__year {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    color: var(--red);
+  }
+  .step h3 {
+    margin-top: 8px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+    line-height: 1.15;
+  }
+  .step__place {
+    margin-top: 4px;
+    font-weight: 500;
+  }
+  .step__note {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 0.94rem;
+    max-width: 34rem;
+  }
+
+  @media (min-width: 960px) {
+    .edu__grid {
+      grid-template-columns: 1fr 1.25fr;
+      gap: 72px;
+    }
+    .edu__head {
+      position: sticky;
+      top: calc(var(--nav-h) + 60px);
+      align-self: start;
+    }
+  }
+</style>
